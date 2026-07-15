@@ -1,120 +1,74 @@
-# 🚀 Postman API Toolkit
+# Postman API Toolkit
 
-A simple REST API testing toolkit built with Express.js - perfect for developers who need a lightweight API to test Postman collections, debug HTTP requests, and validate API workflows.
+**Status: Hackathon project** (built for a Postman + Snowflake hackathon, as part of the "BugRewind" team's PM-copilot demo)
 
-## 📋 Features
+A small Express.js server for testing Postman collections against: health checks, an echo endpoint, and an in-memory user CRUD API. It exists so you have something real to point a Postman collection at without standing up a full backend.
 
-- **Health Check Endpoints** - Monitor API health, readiness, and liveness
-- **Echo Service** - Reflects request data back (headers, body, query params)
-- **User CRUD API** - Simple in-memory user management for testing
-- **Request Logging** - Color-coded logs with response times
-- **CORS Support** - Cross-origin requests enabled
-- **Rate Limiting** - Prevent API abuse (100 req/15min per IP)
-- **JWT Authentication** - Secure endpoints with Bearer tokens
-- **Input Validation** - Express-validator for request validation
+This toolkit itself has no Postman-internal code or credentials in it. It is a generic, publicly shareable test target that happened to get built during a Postman-themed hackathon.
 
-## 🛠️ Installation
+## Features implemented
+
+- Health endpoints: `/health`, `/health/ready`, `/health/live` (Kubernetes-style probes)
+- Echo endpoint (`GET/POST/PUT/DELETE /echo`) that reflects back headers, body, query params
+- In-memory user CRUD at `/users` (data resets on restart, no persistence)
+- Color-coded request logging with response time (`middleware/logger.js`) plus `morgan`
+- CORS enabled
+
+## Install
 
 ```bash
-# Clone the repository
 git clone https://github.com/V-prajit/postman-api-toolkit.git
 cd postman-api-toolkit
-
-# Install dependencies
 npm install
-
-# Start the server
 npm start
 ```
 
-Server runs on `http://localhost:3000`
+Server runs on `http://localhost:3000`.
 
-## 📚 API Endpoints
+## Endpoints
 
-### Health Checks
 ```
-GET /health        - Basic health check
-GET /health/ready  - Readiness probe (K8s compatible)
-GET /health/live   - Liveness probe (K8s compatible)
-```
+GET  /health, /health/ready, /health/live
 
-### Echo Service
-```
-GET  /echo  - Returns usage instructions
-POST /echo  - Echoes back request body, headers, and metadata
-PUT  /echo  - Echoes back PUT request data
-DELETE /echo - Echoes back DELETE request confirmation
-```
+GET    /echo   - usage instructions
+POST   /echo   - echoes back body, headers, metadata
+PUT    /echo   - echoes back PUT data
+DELETE /echo   - echoes back delete confirmation
 
-### Users API
-```
-GET    /users      - List all users
-GET    /users/:id  - Get user by ID
-POST   /users      - Create new user (requires: name, email)
-PUT    /users/:id  - Update user
-DELETE /users/:id  - Delete user
+GET    /users
+GET    /users/:id
+POST   /users      (requires: name, email)
+PUT    /users/:id
+DELETE /users/:id
 ```
 
-## 💡 Example Usage
+Full docs: `docs/API.md`.
 
-### Test with curl
+## Example
+
 ```bash
-# Health check
 curl http://localhost:3000/health
 
-# Echo test
 curl -X POST http://localhost:3000/echo \
   -H "Content-Type: application/json" \
   -d '{"message": "Hello, API!"}'
 
-# Create user
 curl -X POST http://localhost:3000/users \
   -H "Content-Type: application/json" \
   -d '{"name": "John Doe", "email": "john@example.com"}'
-
-# Get all users
-curl http://localhost:3000/users
 ```
 
-### Test with Postman
-1. Import the provided Postman collection (`postman/collection.json`)
-2. Send requests to test each endpoint
-3. View request/response logs in color-coded terminal output
+## Configuration
 
-## 🔧 Configuration
+- `PORT` (default 3000)
+- `NODE_ENV`
 
-Edit `server.js` or set environment variables:
+## Status notes
 
-- `PORT` - Server port (default: 3000)
-- `NODE_ENV` - Environment mode (`development`/`production`)
+`package.json` lists `jsonwebtoken`, `express-rate-limit`, and `express-validator` as dependencies, but as of this refresh none of them are wired into the running server: there is no auth middleware, no rate limiter, and no validation chain in `routes/`. Treat JWT auth, rate limiting, and input validation as **not yet implemented**, not as current behavior. The earlier README claimed these as shipped features and also referenced a `postman/collection.json` file that does not exist in the repo; both have been corrected here. If you want those protections, they need to actually be added to `server.js`/`routes/`.
 
-## 📖 Use Cases
+This was built as a hackathon demo target, not a hardened service. Don't expose it outside a local/dev environment as-is.
 
-- **Testing Postman Collections** - Validate your API flows
-- **Debugging HTTP Requests** - See exactly what's being sent
-- **Learning REST APIs** - Simple CRUD operations
-- **Mock API Responses** - Prototype before building real backend
-- **CI/CD Testing** - Lightweight test server for pipelines
+## License
 
-## 🤝 Contributing
-
-This project was created as part of the **BugRewind PM Copilot** hackathon project, showcasing:
-- Automated PR generation using **Snowflake Cortex AI**
-- PM-to-Engineer workflow automation with **Postman Flows**
-- Real-time code analysis with **Ripgrep API**
-
-## 📄 License
-
-MIT License - feel free to use this in your own projects!
-
-## 🙏 Acknowledgments
-
-Built with:
-- **Express.js** - Fast, unopinionated web framework
-- **Snowflake Cortex** - AI-powered PR generation
-- **Postman Flows** - Workflow orchestration
-- **Ripgrep** - Lightning-fast code search
-
----
-
-**Made with ❤️ by the BugRewind Team**
+MIT, per `package.json` (no `LICENSE` file is checked in yet; add one if you want the grant to be unambiguous).
