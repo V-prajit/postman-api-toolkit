@@ -4,7 +4,7 @@
 
 A small Express.js server for testing Postman collections against: health checks, an echo endpoint, and an in-memory user CRUD API. It exists so you have something real to point a Postman collection at without standing up a full backend.
 
-This toolkit itself has no Postman-internal code or credentials in it — it is a generic, publicly shareable test target that happened to get built during a Postman-themed hackathon.
+This toolkit itself has no Postman-internal code or credentials in it. It is a generic, publicly shareable test target that happened to get built during a Postman-themed hackathon.
 
 ## Features implemented
 
@@ -65,10 +65,10 @@ curl -X POST http://localhost:3000/users \
 
 ## Status notes
 
-`package.json` lists `jsonwebtoken`, `express-rate-limit`, and `express-validator` as dependencies, but as of this refresh none of them are wired into the running server — there is no auth middleware, no rate limiter, and no validation chain in `routes/`. Treat JWT auth, rate limiting, and input validation as **not yet implemented**, not as current behavior. The earlier README claimed these as shipped features and also referenced a `postman/collection.json` file that does not exist in the repo; both have been corrected here. If you want those protections, they need to actually be added to `server.js`/`routes/`.
+`package.json` lists `jsonwebtoken`, `express-rate-limit`, and `express-validator` as dependencies, but as of this refresh none of them are wired into the running server: there is no auth middleware, no rate limiter, and no validation chain in `routes/`. Treat JWT auth, rate limiting, and input validation as **not yet implemented**, not as current behavior. The earlier README claimed these as shipped features and also referenced a `postman/collection.json` file that does not exist in the repo; both have been corrected here. If you want those protections, they need to actually be added to `server.js`/`routes/`.
 
-This was built as a hackathon demo target, not a hardened service — don't expose it outside a local/dev environment as-is.
+This was built as a hackathon demo target, not a hardened service. Don't expose it outside a local/dev environment as-is.
 
 ## License
 
-MIT, per `package.json` (no `LICENSE` file is checked in yet — add one if you want the grant to be unambiguous).
+MIT, per `package.json` (no `LICENSE` file is checked in yet; add one if you want the grant to be unambiguous).
